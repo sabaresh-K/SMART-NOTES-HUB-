@@ -1,13 +1,11 @@
 import {BrowserRouter,Routes,Route} from "react-router-dom"
-import UserLogin from "./pages/Login/userlogin";
-import StaffLogin from "./pages/Login/stafflogin";
+import Auth from "./pages/Auth"
 import "./App.css";
 
 function App() {
   return <BrowserRouter>
     <Routes>
-      <Route path="/userlogin" element={<UserLogin/>} />
-      <Route path="/stafflogin" element={<StaffLogin />} />
+      <Route path="/auth" element={<Auth/>} />
     </Routes>
   </BrowserRouter>
 }

@@ -2,12 +2,12 @@ import { z } from "zod";
 
 export const studentLoginSchema = z.object({
   email: z.string().email("enter valid email"),
-  password: z.string().min(1, "password is required"),
+  password: z.string().min(6, "password is required"),
 });
 
 export const staffLoginSchema = z.object({
   email: z.string().email("enter valid email"),
-  password: z.string().min(1, "password is required"),
+  password: z.string().min(6, "password is required"),
 });
 
 export const studentRegisterSchema = z

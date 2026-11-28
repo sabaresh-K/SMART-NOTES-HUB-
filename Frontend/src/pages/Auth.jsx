@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { data, useNavigate } from 'react-router-dom';
 import { studentLoginSchema, staffLoginSchema, studentRegisterSchema, staffRegisterSchema } from "../components/formData/AuthSchema";
-
+import { toast } from "react-toastify";
 
 function Auth() {
   const [mode, setMode] = useState("login");
@@ -11,20 +11,25 @@ function Auth() {
   const Navigate=useNavigate()
   const [registered ,setRegistered]=useState("")
   const schema = mode === "login" ? (role === "student" ? studentLoginSchema : staffLoginSchema) : (role === "student" ? studentRegisterSchema : staffRegisterSchema);
-  const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(schema) });
+  const { register, handleSubmit, formState: { errors } } = useForm(
+    { resolver: zodResolver(schema) 
+    });
 
   function onSubmit(data) {
     if (mode === "register") {
       setRegistered(data);
-      alert("Register Successful");
+      toast.success("Registered successfully")
+      Navigate("/dashboard",{
+        state:data
+      })
     } else {
       if (registered && registered.email === data.email && registered.password === data.password) {
-        alert("Login Successful");
+        toast.success("Login Successful")
         Navigate("/dashboard", {
-          state: registered
+          state:registered
         });
       } else {
-        alert("Enter the valid Email and Password");
+        toast.error("Enter the valid Email and Password")
       }
     }
   }
@@ -33,55 +38,55 @@ function Auth() {
 
   return (
   
-    <div className="auth-container  ">
-      <div className="auth-card">
-        <h1 className="app-title">Smart Notes Hub</h1>
+    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+      <div className="bg-white p-6 rounded-lg ">
+        <h1 className="text-2xl font-bold text-center mb-4">Smart Notes Hub</h1>
 
-        <div className="auth-switch-group">
-          <button type="button" className={mode === "login" ? "auth-btn active-btn" : "auth-btn"} onClick={() => setMode("login")}>Login</button>
-          <button type="button" className={mode === "register" ? "auth-btn active-btn" : "auth-btn"} onClick={() => setMode("register")}>Register</button>
+        <div className=" flex gap-2 mb-3">
+          <button type="button" className={mode === "login" ? "flex-1 py-1 rounded bg-cyan-100  text-black " : "flex-1 py-1 rounded bg-gray-200"} onClick={() => setMode("login")}>Login</button>
+          <button type="button" className={mode === "register" ? "flex-1 py-1 rounded bg-cyan-100 text-black " : "flex-1 py-1 rounded bg-gray-200"} onClick={() => setMode("register")}>Register</button>
         </div>
         
-        <div className="auth-switch-group">
-          <button type="button" className={role === "student" ? "role-btn active-btn" : "role-btn"} onClick={() => setRole("student")}>Student</button>
-          <button type="button" className={role === "staff" ? "role-btn active-btn" : "role-btn"} onClick={() => setRole("staff")}>Staff</button>
+        <div className=" flex gap-2 mb-3">
+          <button type="button" className={role === "student" ? "flex-1 py-1 rounded bg-cyan-100  text-black" : "flex-1 py-1 rounded bg-gray-200"} onClick={() => setRole("student")}>Student</button>
+          <button type="button" className={role === "staff" ? "flex-1 py-1 rounded bg-cyan-100  text-black" : "flex-1 py-1 rounded bg-gray-200"} onClick={() => setRole("staff")}>Staff</button>
         </div>
 
-        <form className="auth-form" onSubmit={handleSubmit(onSubmit)}>
-          <h2 className="auth-title">{role} {mode}</h2>
+        <form className="flex flex-col gap-2" onSubmit={handleSubmit(onSubmit)}>
+          <h2 className="text-lg font-semibold capitalize">{role} {mode}</h2>
 
-          {mode === "register" && <div><input type="text" className="auth-input" placeholder="enter full name" {...register("fullName")} />
-          <p className="error-text">{errors.fullName?.message}</p></div>}
+          {mode === "register" && <div><input type="text" className="w-full border rounded px-2 py-1" placeholder="enter full name" {...register("fullName")} />
+          <p className="text-red-500 text-sm">{errors.fullName?.message}</p></div>}
 
-          <div><input type="text" className="auth-input" placeholder="enter email" {...register("email")} />
-          <p className="error-text">{errors.email?.message}</p></div>
+          <div><input type="text" className="w-full border rounded px-2 py-1" placeholder="enter email" {...register("email")} />
+          <p className="text-red-500 text-sm">{errors.email?.message}</p></div>
 
-          {mode === "register" && role === "student" && <div><input type="text" className="auth-input" placeholder="enter roll number" {...register("rollNo")} />
-          <p className="error-text">{errors.rollNo?.message}</p></div>}
+          {mode === "register" && role === "student" && <div><input type="text" className="w-full border rounded px-2 py-1" placeholder="enter roll number" {...register("rollNo")} />
+          <p className="text-red-500 text-sm">{errors.rollNo?.message}</p></div>}
 
-          {mode === "register" && role === "student" && <div><input type="text" className="auth-input" placeholder="enter department" {...register("department")} />
-          <p className="error-text">{errors.department?.message}</p></div>}
+          {mode === "register" && role === "student" && <div><input type="text" className="w-full border rounded px-2 py-1" placeholder="enter department" {...register("department")} />
+          <p className="text-red-500 text-sm">{errors.department?.message}</p></div>}
 
-          {mode === "register" && role === "student" && <div><input type="text" className="auth-input" placeholder="enter year" {...register("year")} />
-          <p className="error-text">{errors.year?.message}</p></div>}
+          {mode === "register" && role === "student" && <div><input type="text" className="w-full border rounded px-2 py-1" placeholder="enter year" {...register("year")} />
+          <p className="text-red-500 text-sm">{errors.year?.message}</p></div>}
 
-          {mode === "register" && role === "student" && <div><input type="text" className="auth-input" placeholder="enter semester" {...register("semester")} />
-          <p className="error-text">{errors.semester?.message}</p></div>}
+          {mode === "register" && role === "student" && <div><input type="text" className="w-full border rounded px-2 py-1" placeholder="enter semester" {...register("semester")} />
+          <p className="text-red-500 text-sm">{errors.semester?.message}</p></div>}
 
-          {mode === "register" && role === "staff" && <div><input type="text" className="auth-input" placeholder="enter staff id" {...register("staffId")} />
-          <p className="error-text">{errors.staffId?.message}</p></div>}
+          {mode === "register" && role === "staff" && <div><input type="text" className="w-full border rounded px-2 py-1" placeholder="enter staff id" {...register("staffId")} />
+          <p className="text-red-500 text-sm">{errors.staffId?.message}</p></div>}
 
-          {mode === "register" && role === "staff" && <div><input type="text" className="auth-input" placeholder="enter department" {...register("department")} />
-          <p className="error-text">{errors.department?.message}</p></div>}
+          {mode === "register" && role === "staff" && <div><input type="text" className="w-full border rounded px-2 py-1" placeholder="enter department" {...register("department")} />
+          <p className="text-red-500 text-sm">{errors.department?.message}</p></div>}
 
-          {mode === "register" && role === "staff" && <div><input type="text" className="auth-input" placeholder="enter staff signup code" {...register("staffSignupCode")} />
-          <p className="error-text">{errors.staffSignupCode?.message}</p></div>}
+          {mode === "register" && role === "staff" && <div><input type="text" className="w-full border rounded px-2 py-1" placeholder="enter staff signup code" {...register("staffSignupCode")} />
+          <p className="text-red-500 text-sm">{errors.staffSignupCode?.message}</p></div>}
 
-          <div><input type="password" className="auth-input" placeholder="enter password" {...register("password")} />
-          <p className="error-text">{errors.password?.message}</p></div>
+          <div><input type="password" className="w-full border rounded px-2 py-1" placeholder="enter password" {...register("password")} />
+          <p className="text-red-500 text-sm">{errors.password?.message}</p></div>
 
 
-          <button type="submit" className="auth-submit-btn">{mode === "login" ? "Login" : "register"}</button>
+          <button type="submit" className="w-full bg-blue-600 text-white py-1 rounded">{mode === "login" ? "Login" : "register"}</button>
         </form>
       </div>
     </div>

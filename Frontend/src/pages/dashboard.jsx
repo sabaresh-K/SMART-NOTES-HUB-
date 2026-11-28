@@ -1,18 +1,16 @@
 import { useLocation } from "react-router-dom";
-
-
+import { useState } from "react";
 
 function Dashboard() {
-    const location=useLocation()
-    const user = location.state;
-
+    
+    const Location=useLocation()
+    const userData=Location.state
     return ( 
     <>
-
     <div> this is dashboard page</div>
-    
+    <div>{userData.email}</div>
     </>
- );
+ )
 }
 
 export default Dashboard;

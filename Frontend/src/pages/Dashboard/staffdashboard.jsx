@@ -1,7 +1,7 @@
 import { useLocation } from "react-router-dom";
 import { useState } from "react";
 
-function Dashboard() {
+function StaffDashboard() {
     
     const Location=useLocation()
     const userData=Location.state
@@ -13,4 +13,4 @@ function Dashboard() {
  )
 }
 
-export default Dashboard;
+export default StaffDashboard;

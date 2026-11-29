@@ -1,7 +1,8 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import Auth from "./pages/Auth"
 import "./App.css";
-import Dashboard from "./pages/dashboard";
+import StaffDashboard from "./pages/Dashboard/staffdashboard";
+import StudentDashboard from "./pages/Dashboard/studentdashboard";
 import AskAi from "./pages/askAI";
 import { ToastContainer } from "react-toastify";
 
@@ -11,7 +12,8 @@ function App() {
     <Routes>
       <Route path="/" element={<Auth />} />
         <Route path="/auth" element={<Auth />} />
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/staffdashboard" element={<StaffDashboard/>} />
+        <Route path="/studentdashboard" element={<StudentDashboard />} />
         <Route path="/askai" element={<AskAi />} />
     </Routes>
   </BrowserRouter>

@@ -16,16 +16,17 @@ function Auth() {
     });
 
   function onSubmit(data) {
+     const path = role === "staff" ? "/staffdashboard" : "/studentdashboard";
     if (mode === "register") {
       setRegistered(data);
       toast.success("Registered successfully")
-      Navigate("/dashboard",{
+      Navigate(path,{
         state:data
       })
     } else {
       if (registered && registered.email === data.email && registered.password === data.password) {
         toast.success("Login Successful")
-        Navigate("/dashboard", {
+        Navigate(path, {
           state:registered
         });
       } else {

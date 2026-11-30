@@ -4,38 +4,75 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { data, useNavigate } from 'react-router-dom';
 import { studentLoginSchema, staffLoginSchema, studentRegisterSchema, staffRegisterSchema } from "../components/formData/AuthSchema";
 import { toast } from "react-toastify";
+import API from "../components/api"
+
 
 function Auth() {
   const [mode, setMode] = useState("login");
   const [role, setRole] = useState("student");
   const Navigate=useNavigate()
-  const [registered ,setRegistered]=useState("")
   const schema = mode === "login" ? (role === "student" ? studentLoginSchema : staffLoginSchema) : (role === "student" ? studentRegisterSchema : staffRegisterSchema);
   const { register, handleSubmit, formState: { errors } } = useForm(
     { resolver: zodResolver(schema) 
     });
+  
+    const onSubmit = async (data) => {
+    if (mode === "login" && role === "student") {
+      try {
+        const response = await API.post("/api/users/loginstudent", data)
+        if (response.data.success) {
+          toast.success("login successful")
+          Navigate("/studentdashboard", {
+            state: response.data.userdata
+          })
+        }
+      } 
+      catch (error) {
+        toast.error(error.response.data.message || "something went wrong")
+      }
+    }
 
-  function onSubmit(data) {
-     const path = role === "staff" ? "/staffdashboard" : "/studentdashboard";
-    if (mode === "register") {
-      setRegistered(data);
-      toast.success("Registered successfully")
-      Navigate(path,{
-        state:data
-      })
-    } else {
-      if (registered && registered.email === data.email && registered.password === data.password) {
-        toast.success("Login Successful")
-        Navigate(path, {
-          state:registered
-        });
-      } else {
-        toast.error("Enter the valid Email and Password")
+    else if (mode === "login" && role === "staff") {
+      try {
+        const response = await API.post("/api/users/loginstaff", data)
+        if (response.data.success) {
+          toast.success("login successful")
+          Navigate("/staffdashboard", {
+            state: response.data.userdata
+          })
+        }
+      } 
+      catch (error) {
+        toast.error(error.response.data.message || "something went wrong")
+      }
+    }
+
+    else if (mode === "register" && role === "student") {
+      try {
+        const response = await API.post("/api/users/registerstudent", data)
+        if (response.data.success) {
+          toast.success("registered successfully, please login")
+          setMode("login")
+        }
+      } 
+      catch (error) {
+        toast.error(error.response.data.message || "something went wrong")
+      }
+    }
+
+    else if (mode === "register" && role === "staff") {
+      try {
+        const response = await API.post("/api/users/registerstaff", data)
+        if (response.data.success) {
+          toast.success("registered successfully, please login")
+          setMode("login")
+        }
+      } 
+      catch (error) {
+        toast.error(error.response.data.message || "something went wrong")
       }
     }
   }
-  
-  
 
   return (
   

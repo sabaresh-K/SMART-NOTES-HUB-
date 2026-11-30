@@ -4,7 +4,9 @@ import "./App.css";
 import StaffDashboard from "./pages/Dashboard/staffdashboard";
 import StudentDashboard from "./pages/Dashboard/studentdashboard";
 import AskAi from "./pages/askAI";
+import Members from "./pages/members";
 import { ToastContainer } from "react-toastify";
+
 
 function App() {
   return <BrowserRouter>
@@ -15,6 +17,7 @@ function App() {
         <Route path="/staffdashboard" element={<StaffDashboard/>} />
         <Route path="/studentdashboard" element={<StudentDashboard />} />
         <Route path="/askai" element={<AskAi />} />
+        <Route path="/members" element={<Members/>}/>
     </Routes>
   </BrowserRouter>
 }

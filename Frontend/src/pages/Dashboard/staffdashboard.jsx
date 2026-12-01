@@ -1,5 +1,4 @@
 import { useLocation } from "react-router-dom";
-import { useState } from "react";
 
 function StaffDashboard() {
     
@@ -9,6 +8,7 @@ function StaffDashboard() {
     <>
     <div> this is dashboard page</div>
     <div>{userData.email}</div>
+
     </>
  )
 }

@@ -9,6 +9,7 @@ function StudentDashboard() {
     <>
     <div> this is dashboard page</div>
     <div>{userData.email}</div>
+    
     </>
  )
 }

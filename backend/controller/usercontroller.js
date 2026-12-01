@@ -1,4 +1,5 @@
 const { Student, Staff } = require("../models/user")
+const bcrypt=require("bcrypt")
 
 const RegisterStudent = async (req, res) => {
     try {
@@ -19,11 +20,12 @@ const RegisterStudent = async (req, res) => {
                 message: "user already exists"
             })
         }
-
+        
+        const hashedpassword=await bcrypt.hash(password,10)
         const data = new Student({
             fullName,
             email,
-            password,
+            password:hashedpassword,
             rollNo,
             department,
             year,
@@ -64,11 +66,11 @@ const RegisterStaff = async (req, res) => {
                 message: "user already exists"
             })
         }
-
+        const hashedpassword=await bcrypt.hash(password,10)
         const data = new Staff({
             fullName,
             email,
-            password,
+            password:hashedpassword,
             department,
             staffId
         })
@@ -106,8 +108,9 @@ const loginStudent = async (req, res) => {
                 message: "the user not found"
             })
         }
+        const isvalid=await bcrypt.compare(password,user.password)
 
-        if (user.password !== password) {
+        if (!isvalid) {
             return res.status(400).json({
                 success: false,
                 message: "the password is wrong"
@@ -156,8 +159,10 @@ const loginStaff = async (req, res) => {
                 message: "the user not found"
             })
         }
+        
+        const isvalid=await bcrypt.compare(password,user.password)
 
-        if (user.password !== password) {
+        if (!isvalid) {
             return res.status(400).json({
                 success: false,
                 message: "the password is wrong"
@@ -185,4 +190,42 @@ const loginStaff = async (req, res) => {
     }
 }
 
-module.exports = { RegisterStudent, loginStaff, loginStudent, RegisterStaff }
+const getStudent=async(req,res)=>
+{
+    try{
+        const users=await Student.find().select("-password")
+        res.status(200).json({
+            success: true,
+            message: "Data fetched",
+            data: users
+    }) 
+}catch(error)
+    {
+        res.status(500).json({
+            success:false,
+            message:"Data not Fetched",
+            data:error
+        })
+    }
+}
+
+const getStaff=async(req,res)=>
+{
+    try{
+        const users=await Staff.find().select("-password")
+        res.status(200).json({
+            success: true,
+            message: "Data fetched",
+            data: users
+    }) 
+}catch(error)
+    {
+        res.status(500).json({
+            success:false,
+            message:"Data not Fetched",
+            data:error
+        })
+    }
+}
+
+module.exports = { RegisterStudent, loginStaff, loginStudent, RegisterStaff,getStudent,getStaff}

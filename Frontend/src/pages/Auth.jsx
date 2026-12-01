@@ -28,7 +28,7 @@ function Auth() {
         }
       } 
       catch (error) {
-        toast.error(error.response.data.message || "something went wrong")
+        toast.error(error.response.data.message )
       }
     }
 
@@ -43,7 +43,7 @@ function Auth() {
         }
       } 
       catch (error) {
-        toast.error(error.response.data.message || "something went wrong")
+        toast.error(error.response.data.message )
       }
     }
 
@@ -56,7 +56,7 @@ function Auth() {
         }
       } 
       catch (error) {
-        toast.error(error.response.data.message || "something went wrong")
+        toast.error(error.response.data.message )
       }
     }
 
@@ -69,7 +69,7 @@ function Auth() {
         }
       } 
       catch (error) {
-        toast.error(error.response.data.message || "something went wrong")
+        toast.error(error.response.data.message)
       }
     }
   }

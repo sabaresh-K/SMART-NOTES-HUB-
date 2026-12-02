@@ -20,7 +20,7 @@ function Auth() {
     if (mode === "login" && role === "student") {
       try {
         const response = await API.post("/api/users/loginstudent", data)
-        if (response.data.success) {
+        if (response.data.success===true) {
           toast.success("login successful")
           Navigate("/studentdashboard", {
             state: response.data.userdata
@@ -35,7 +35,7 @@ function Auth() {
     else if (mode === "login" && role === "staff") {
       try {
         const response = await API.post("/api/users/loginstaff", data)
-        if (response.data.success) {
+        if (response.data.success===true ) {
           toast.success("login successful")
           Navigate("/staffdashboard", {
             state: response.data.userdata
@@ -50,9 +50,9 @@ function Auth() {
     else if (mode === "register" && role === "student") {
       try {
         const response = await API.post("/api/users/registerstudent", data)
-        if (response.data.success) {
+        if (response.data.success===true) {
           toast.success("registered successfully, please login")
-          setMode("login")
+          
         }
       } 
       catch (error) {
@@ -63,9 +63,9 @@ function Auth() {
     else if (mode === "register" && role === "staff") {
       try {
         const response = await API.post("/api/users/registerstaff", data)
-        if (response.data.success) {
+        if (response.data.success===true) {
           toast.success("registered successfully, please login")
-          setMode("login")
+
         }
       } 
       catch (error) {

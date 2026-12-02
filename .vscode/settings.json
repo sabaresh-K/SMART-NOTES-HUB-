@@ -4,5 +4,6 @@
         "stafflogin",
         "Staffsignupcode",
         "userlogin"
-    ]
+    ],
+    "postman.settings.dotenv-detection-notification-visibility": false
 }

@@ -7,12 +7,19 @@ function StaffDashboard() {
   useEffect(() => {
     const getstaff = async () => {
       try {
-        const response = await API.get("/api/users/getstaff");
+        const token=localStorage.getItem("token")
+        const response = await API.get("/api/users/getstaff",{
+          headers:{
+            Authorization:`Bearer ${token}`
+          }
+        });
+        console.log(response.data)
         if (response.data.success === true) {
           setStaffdata(response.data.data);
+          
         } 
         else {
-          console.log("There is no data in the database");
+          console.log("Failed to fetch ");
         }
       } 
       catch (error) {
@@ -27,12 +34,14 @@ function StaffDashboard() {
       <h1 className="text-2xl text-bold">This is staff dashboard</h1>
       <table className="border-2 border-black">
         <thead>
+          <tr>
             <th className="px-4 py-3">S.no</th>
             <th className="px-4 py-3">Staff_id</th>
             <th className="px-4 py-3">Name</th>
             <th className="px-4 py-3">Email</th>
             <th className="px-4 py-3">Staff ID</th>
             <th className="px-4 py-3">Department</th>
+            </tr>
         </thead>
         <tbody>
           {staffdata.map((staff, index) => (

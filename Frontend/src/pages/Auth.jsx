@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { data, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { studentLoginSchema, staffLoginSchema, studentRegisterSchema, staffRegisterSchema } from "../components/formData/AuthSchema";
 import { toast } from "react-toastify";
 import API from "../components/api"
@@ -20,10 +20,12 @@ function Auth() {
     if (mode === "login" && role === "student") {
       try {
         const response = await API.post("/api/users/loginstudent", data)
+        console.log(response.data)
         if (response.data.success===true) {
           toast.success("login successful")
+          localStorage.setItem("token", response.data.token)
           Navigate("/studentdashboard", {
-            state: response.data.userdata
+            state: response.data
           })
         }
       } 
@@ -37,8 +39,9 @@ function Auth() {
         const response = await API.post("/api/users/loginstaff", data)
         if (response.data.success===true ) {
           toast.success("login successful")
+         localStorage.setItem("token", response.data.token)
           Navigate("/staffdashboard", {
-            state: response.data.userdata
+            state: response.data
           })
         }
       } 

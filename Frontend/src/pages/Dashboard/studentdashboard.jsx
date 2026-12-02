@@ -7,12 +7,20 @@ function StudentDashboard() {
   useEffect(() => {
     const getstudent = async () => {
       try {
-        const response = await API.get("/api/users/getstudent");
+        const token=localStorage.getItem("token")
+        const response = await API.get("/api/users/getstudent",{
+          headers:{
+            Authorization:`Bearer ${token}`
+          }
+        }
+
+        );
+        console.log(response.data)
         if (response.data.success === true) {
           setStudentdata(response.data.data);
         } 
         else {
-          console.log("There is no data in the database");
+          console.log("Failed to fetch ");
         }
       } 
       catch (error) {
@@ -27,6 +35,7 @@ function StudentDashboard() {
       <h1 className="text-2xl text-bold">This is student dashboard</h1>
       <table className="border-2 border-black">
         <thead>
+          <tr>
             <th className="px-4 py-3">S.no</th>
             <th className="px-4 py-3">Student_id</th>
             <th className="px-4 py-3">Name</th>
@@ -35,6 +44,7 @@ function StudentDashboard() {
             <th className="px-4 py-3">Department</th>
             <th className="px-4 py-3">Year</th>
             <th className="px-4 py-3">Semester</th>
+            </tr>
         </thead>
         <tbody>
           {studentdata.map((student, index) => (

@@ -31,11 +31,11 @@ const authmiddleware = async (req, res, next) => {
     return res.status(401).json({
         success: false,
         message: "Invalid or Expired Token"
-    })
+      })
     }
     return res.status(500).json({
       success: false,
-      message: "Authentication failed"
+        message: "Authentication failed."
     })
   }
 }

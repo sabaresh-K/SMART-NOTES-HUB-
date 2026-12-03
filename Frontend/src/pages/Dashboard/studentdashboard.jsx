@@ -61,7 +61,7 @@ function StudentDashboard() {
           ))}
         </tbody>
       </table>
-    </div>
+     </div>
   );
 }
 

@@ -19,7 +19,7 @@ function Auth() {
     const onSubmit = async (data) => {
     if (mode === "login" && role === "student") {
       try {
-        const response = await API.post("/api/users/loginstudent", data)
+        const response = await API.post("/api/auth/loginstudent", data)
         console.log(response.data)
         if (response.data.success===true) {
           toast.success("login successful")
@@ -36,7 +36,7 @@ function Auth() {
 
     else if (mode === "login" && role === "staff") {
       try {
-        const response = await API.post("/api/users/loginstaff", data)
+        const response = await API.post("/api/auth/loginstaff", data)
         if (response.data.success===true ) {
           toast.success("login successful")
          localStorage.setItem("token", response.data.token)
@@ -52,7 +52,7 @@ function Auth() {
 
     else if (mode === "register" && role === "student") {
       try {
-        const response = await API.post("/api/users/registerstudent", data)
+        const response = await API.post("/api/auth/registerstudent", data)
         if (response.data.success===true) {
           toast.success("registered successfully, please login")
           
@@ -65,7 +65,7 @@ function Auth() {
 
     else if (mode === "register" && role === "staff") {
       try {
-        const response = await API.post("/api/users/registerstaff", data)
+        const response = await API.post("/api/auth/registerstaff", data)
         if (response.data.success===true) {
           toast.success("registered successfully, please login")
 

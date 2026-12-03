@@ -8,7 +8,11 @@ const StudentSchema=new mongoose.Schema({
   department:String,
   year:String,
   semester:String,
-  password:String
+  password:String,
+  role:{
+    type:String,
+    default:"student"
+  }
 
 })
 const StaffSchema=new mongoose.Schema({
@@ -17,7 +21,11 @@ const StaffSchema=new mongoose.Schema({
       staffId:String,
       department:String,
       staffSignupCode: String,
-      password:String
+      password:String,
+      role:{
+          type:String,
+          default:"staff"
+  }
 })
 
 module.exports = {

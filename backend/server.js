@@ -7,7 +7,7 @@ connectDB()
 const app = express()
 
 const allowedorigins=[
-    "http://localhost:5173/"
+    "http://localhost:5173"
 ]
 
 const corsOptions={

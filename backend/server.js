@@ -32,11 +32,15 @@ const corsOptions={
 app.use(cors(corsOptions))
 app.use(express.json())
 
+const errormiddleware=require("./middleware/errormiddleware")
+const limiter=require("./middleware/ratelimitmiddleware")
 const userRoutes=require("./routes/userRoutes")
 const authRoutes=require("./routes/authRoutes")
-app.use("/api/users",userRoutes)
-app.use("/api/auth",authRoutes)
 
+
+app.use("/api/users",limiter,userRoutes)
+app.use("/api/auth",limiter,authRoutes)
+app.use(errormiddleware)
 
 app.listen(5000,()=>
 {

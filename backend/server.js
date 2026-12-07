@@ -5,7 +5,31 @@ const dotenv=require("dotenv")
 dotenv.config()
 connectDB()
 const app = express()
-app.use(cors())
+
+const allowedorigins=[
+    "http://localhost:5173/"
+]
+
+const corsOptions={
+    origin:function(origin,callback)
+    {
+        if(!origin)
+        {
+            return callback(null,true)
+        }
+        if(allowedorigins.includes(origin))
+        {
+            return callback(null,true)
+        }
+        else{
+            return callback(new error("Not allowed by cors"))
+        }
+    },
+    methods:["GET","PUT","POST","PATCH","DELETE"],
+    AllowedHeader:["content-type","Authorization"]
+}
+
+app.use(cors(corsOptions))
 app.use(express.json())
 
 const userRoutes=require("./routes/userRoutes")

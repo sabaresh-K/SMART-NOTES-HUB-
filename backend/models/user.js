@@ -13,12 +13,13 @@ const StudentSchema=new mongoose.Schema({
     type:String,
     default:"student"
   },
-  profilephotoKey:{
+  profilePhotoKey:{
     type:String,
     default:null
-  }
 
+  }
 })
+
 const StaffSchema=new mongoose.Schema({
       fullName:String,
       email:String,
@@ -30,10 +31,10 @@ const StaffSchema=new mongoose.Schema({
           type:String,
           default:"staff"
   },
-  profilephotoKey:{
+ profilePhotoKey:{
     type:String,
     default:null
-  }
+ }
 })
 
 module.exports = {

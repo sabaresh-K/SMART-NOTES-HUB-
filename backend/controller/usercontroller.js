@@ -7,7 +7,7 @@ dotenv.config()
 const { PutObjectCommand,GetObjectCommand } = require("@aws-sdk/client-s3");
 const crypto = require("crypto");
 const s3 = require("../config/s3");
-
+const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
 
 const getStudent=async(req,res)=>
 {
@@ -261,7 +261,7 @@ const getstudentprofilephoto=async(req,res,next)=>{
                 message:"user not found"
             })
         }
-        if(!user.profilephotoKey)
+      if(!user.profilePhotoKey)
         {
             return res.status(404).json({
                 success:false,
@@ -272,7 +272,7 @@ const getstudentprofilephoto=async(req,res,next)=>{
       Bucket: process.env.AWS_S3_BUCKET_NAME,
       Key: user.profilePhotoKey
 });
-      const url=await getSignerUrl(
+      const url=await getSignedUrl(s3,
         command,{
             expiresIn:3600
         }
@@ -304,7 +304,7 @@ const getstaffprofilephoto=async(req,res,next)=>{
                 message:"user not found"
             })
         }
-        if(!user.profilephotoKey)
+        if(!user.profilePhotoKey)
         {
             return res.status(404).json({
                 success:false,
@@ -315,7 +315,7 @@ const getstaffprofilephoto=async(req,res,next)=>{
       Bucket: process.env.AWS_S3_BUCKET_NAME,
       Key: user.profilePhotoKey
 });
-      const url=await getSignerUrl(
+      const url=await getSignedUrl(s3,
         command,{
             expiresIn:3600
         }

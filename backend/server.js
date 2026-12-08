@@ -1,3 +1,8 @@
+
+const dns=require("node:dns")
+dns.setServers(["8.8.8.8","1.1.1.1"])
+
+
 const express=require("express")
 const cors=require("cors")
 const connectDB = require("./config/db")
@@ -7,7 +12,7 @@ connectDB()
 const app = express()
 
 const allowedorigins=[
-    "http://localhost:5173"
+    "http://localhost:5173","https://smart-notes-hub-dun.vercel.app"
 ]
 
 const corsOptions={

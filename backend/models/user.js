@@ -12,6 +12,10 @@ const StudentSchema=new mongoose.Schema({
   role:{
     type:String,
     default:"student"
+  },
+  profilephotoKey:{
+    type:String,
+    default:null
   }
 
 })
@@ -25,6 +29,10 @@ const StaffSchema=new mongoose.Schema({
       role:{
           type:String,
           default:"staff"
+  },
+  profilephotoKey:{
+    type:String,
+    default:null
   }
 })
 

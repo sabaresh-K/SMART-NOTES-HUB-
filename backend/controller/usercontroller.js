@@ -4,6 +4,10 @@ const jwt=require("jsonwebtoken")
 const dotenv=require("dotenv")
 dotenv.config()
 
+const { PutObjectCommand,GetObjectCommand } = require("@aws-sdk/client-s3");
+const crypto = require("crypto");
+const s3 = require("../config/s3");
+
 
 const getStudent=async(req,res)=>
 {
@@ -148,6 +152,190 @@ const updatestaffprofile=async(req,res,next)=>{
 }
 
 
+const uploadstaffprofilephoto=async(req,res,next)=>{
+    try{
+        if(!req.file)
+        {
+            return res.status(400).json({
+                success:false,
+                message:"the file is required "
+            })
+        }
+        const fileExtension = req.file.mimetype.split("/")[1];
+        const fileName = `profile-photos/${req.user.id}/${crypto.randomUUID()}.${fileExtension}`;
+
+        const command = new PutObjectCommand({
+            Bucket: process.env.AWS_S3_BUCKET_NAME,
+            Key: fileName,
+            Body: req.file.buffer,
+            ContentType: req.file.mimetype
+        });
+
+        await s3.send(command);
+
+        const updatedUser = await Staff.findByIdAndUpdate(
+        req.user.id,
+        {
+            profilePhotoKey: fileName
+        },
+        {
+            new: true
+        }
+    );
+
+    if (!updatedUser) {
+        return res.status(404).json({
+            success: false,
+            message: "User not found"
+        });
+    }
+    res.status(200).json({
+        success: true,
+        message: "Profile photo uploaded successfully",
+        profileimagekey:fileName
+    });
+    }
+    catch(error)
+    {
+        next(error);
+}
+}
+
+const uploadstudentprofilephoto=async(req,res,next)=>{
+    try{
+        if(!req.file)
+        {
+            return res.status(400).json({
+                success:false,
+                message:"the file is required "
+            })
+        }
+        const fileExtension = req.file.mimetype.split("/")[1];
+        const fileName = `profile-photos/${req.user.id}/${crypto.randomUUID()}.${fileExtension}`;
+
+        const command = new PutObjectCommand({
+            Bucket: process.env.AWS_S3_BUCKET_NAME,
+            Key: fileName,
+            Body: req.file.buffer,
+            ContentType: req.file.mimetype
+        });
+
+        await s3.send(command);
+
+        const updatedUser = await Student.findByIdAndUpdate(
+        req.user.id,
+        {
+            profilePhotoKey: fileName
+        },
+        {
+            new: true
+        }
+    );
+
+    if (!updatedUser) {
+        return res.status(404).json({
+            success: false,
+            message: "User not found"
+        });
+    }
+    res.status(200).json({
+        success: true,
+        message: "Profile photo uploaded successfully",
+        profileimagekey:fileName
+    });
+    }
+    catch(error)
+    {
+        next(error);
+}
+}
+
+const getstudentprofilephoto=async(req,res,next)=>{
+    try{
+        const user=await Student.findById(req.user.id)
+
+        if(!user)
+        {
+            return res.status(404).json({
+                success:false,
+                message:"user not found"
+            })
+        }
+        if(!user.profilephotoKey)
+        {
+            return res.status(404).json({
+                success:false,
+                message:"profile photo not found"
+            })
+        }
+      const command = new GetObjectCommand({
+      Bucket: process.env.AWS_S3_BUCKET_NAME,
+      Key: user.profilePhotoKey
+});
+      const url=await getSignerUrl(
+        command,{
+            expiresIn:3600
+        }
+      )
+
+      res.status(200).json({
+        success:true,
+        message:"profile photo fetched successfully",
+        profilephotourl:url
+      })
+    
+
+    }
+    catch(error)
+    {
+        next(error);
+    }
+}
 
 
-module.exports = { getStudent,getStaff,updatestudentprofile,updatestaffprofile}
+const getstaffprofilephoto=async(req,res,next)=>{
+    try{
+        const user=await Staff.findById(req.user.id)
+
+        if(!user)
+        {
+            return res.status(404).json({
+                success:false,
+                message:"user not found"
+            })
+        }
+        if(!user.profilephotoKey)
+        {
+            return res.status(404).json({
+                success:false,
+                message:"profile photo not found"
+            })
+        }
+      const command = new GetObjectCommand({
+      Bucket: process.env.AWS_S3_BUCKET_NAME,
+      Key: user.profilePhotoKey
+});
+      const url=await getSignerUrl(
+        command,{
+            expiresIn:3600
+        }
+      )
+
+      res.status(200).json({
+        success:true,
+        message:"profile photo fetched successfully",
+        profilephotourl:url
+      })
+    
+
+    }
+    catch(error)
+    {
+        next(error);
+    }
+}
+
+
+
+
+module.exports = { getStudent,getStaff,updatestudentprofile,updatestaffprofile,uploadstaffprofilephoto,uploadstudentprofilephoto,getstudentprofilephoto,getstaffprofilephoto}

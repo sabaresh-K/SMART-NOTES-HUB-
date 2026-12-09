@@ -1,6 +1,6 @@
 import axios from "axios"
 
  const API= axios.create({
-    baseURL:"http://localhost:5000"
+    baseURL:"https://smart-notes-hub-uw3g.vercel.app"
  })
  export default API;
